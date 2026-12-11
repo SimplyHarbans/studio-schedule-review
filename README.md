@@ -24,11 +24,11 @@ npm run build  # Production bundle written to dist/
 
 - **Keep the reservation** leaves Glass Echo unbooked and protects Ridge Meridian's slot.
 - **Use another room** places Glass Echo in the Isolation Room at the requested time.
-- **Move the reservation** moves Ridge Meridian to one of two later slots and gives Glass Echo the requested slot. Both changes are applied together.
+- **Move the reservation** prepares a paired change. Download the proposal and use the [Java fixture reviewer](https://github.com/SimplyHarbans/SpringSecurity-#review-a-pair). Paste the returned tab-separated line to display the approved schedule. Try changing the time before importing a result. An old revision, wrong time or malformed line leaves the schedule untouched.
 - Selecting the available Isolation Room directly lets you book it without a conflict decision.
 
 Each outcome displays the resulting schedule. **Start over** restores the original fixture. Use Tab to move between controls, arrow keys to change a radio selection, and Enter or Space to activate a focused button. Conflict and availability appear in text as well as color.
 
 ## Scope
 
-The demo covers one fictional studio day and one incoming request. Changes live in React state and disappear on reload. It has no accounts, shared storage, notifications, calendar integration or authorization service. The scheduling rules live in `src/schedule.js` and can be tested with `npm test` even before installing React. The Java example can be used independently.
+The demo covers one fictional studio day and one incoming request. Changes live in React state and disappear on reload. The exchange format is an editable test fixture. It proves that the two programs agree on a proposed change. Real operations require an authenticated service with durable storage and server-side approval. Run `npm test` without installing React to exercise the scheduling rules and file contract.

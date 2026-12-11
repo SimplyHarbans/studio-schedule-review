@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { proposal, importReview } from './pair.js';
 import {
   applyDecision, conflicts, initialBookings, laterStarts, movedSlot, request, roomName, rooms, timeRange,
 } from './schedule.js';
@@ -20,6 +21,8 @@ function App() {
   const [laterStart, setLaterStart] = useState(laterStarts[0]);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const [pending, setPending] = useState(false);
+  const [receipt, setReceipt] = useState('');
   const roomHeading = useRef(null);
   const restart = useRef(null);
   useEffect(() => {
@@ -33,7 +36,14 @@ function App() {
   function submit(event) {
     event.preventDefault();
     try {
-      setResult(applyDecision(bookings, { room, action: conflict ? action : 'book', conflictId: conflict?.id, laterStart }));
+      if (pending) {
+        setResult(importReview(receipt, laterStart));
+        setPending(false);
+      } else if (conflict && action === 'move') {
+        setPending(true);
+      } else {
+        setResult(applyDecision(bookings, { room, action: conflict ? action : 'book', conflictId: conflict?.id, laterStart }));
+      }
       setError('');
     } catch (failure) {
       setError(failure.message);
@@ -41,6 +51,8 @@ function App() {
   }
 
   function reset() {
+    setPending(false);
+    setReceipt('');
     setRoom('live');
     setAction('');
     setLaterStart(laterStarts[0]);
@@ -62,7 +74,7 @@ function App() {
           <section className="panel" aria-labelledby="rooms-title">
             <h2 id="rooms-title" tabIndex={-1} ref={roomHeading}>Choose a room</h2>
             <p>Compare rooms for the requested time.</p>
-            <fieldset className="room-options" aria-label="Room" disabled={Boolean(result)}>
+            <fieldset className="room-options" aria-label="Room" disabled={Boolean(result || pending)}>
               {rooms.map(candidate => {
                 const occupied = conflicts(bookings, { ...request, room: candidate.id }).length > 0;
                 return (
@@ -82,11 +94,24 @@ function App() {
             {result ? (
               <>
                 <h3>Resulting schedule</h3>
+                {result.review && <p className="review-id">Imported fixture approval · {result.review}</p>}
                 <ul className="bookings">
                   {[...bookings].sort((a, b) => a.start - b.start).map(booking =>
                     <li key={booking.id}><strong>{booking.name}</strong><span>{roomName(booking.room)} · {timeRange(booking)}</span></li>)}
                 </ul>
                 <button type="button" ref={restart} onClick={reset}>Start over</button>
+              </>
+            ) : pending ? (
+              <>
+                <h2 id="decision-title">Awaiting review</h2>
+                <p role="status">The schedule is unchanged. Ridge Meridian would move to {timeRange(movedSlot(conflict, laterStart))}. Glass Echo would take {timeRange(request)}.</p>
+                <p><a download="proposal.tsv" href={'data:text/tab-separated-values;charset=utf-8,' + encodeURIComponent(proposal(laterStart))}>Download the proposal</a> and run the <a href="https://github.com/SimplyHarbans/SpringSecurity-#review-a-pair">Java approval exercise</a>.</p>
+                <label htmlFor="review">Paste the returned line, including tabs</label>
+                <textarea id="review" rows="3" value={receipt} onChange={e => setReceipt(e.target.value)} />
+                <p>The file demonstrates a handoff between two local examples. Anyone can edit it.</p>
+                {error && <p role="alert">{error}</p>}
+                <button type="submit" disabled={!receipt}>Read review result</button>
+                <button type="button" onClick={reset}>Cancel proposal</button>
               </>
             ) : (
               <>
@@ -119,7 +144,7 @@ function App() {
                   </>
                 ) : <p>Book Glass Echo in the {roomName(room)} at {timeRange(request)}.</p>}
                 {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={Boolean(conflict && !action)}>{conflict ? 'Apply decision' : 'Book session'}</button>
+                <button type="submit" disabled={Boolean(conflict && !action)}>{action === 'move' ? 'Prepare proposal' : conflict ? 'Apply decision' : 'Book session'}</button>
               </>
             )}
           </section>

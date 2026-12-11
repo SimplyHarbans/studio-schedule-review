@@ -8,6 +8,8 @@
   --serif: Georgia, serif;
 }
 * { box-sizing: border-box; }
+textarea { width: 100%; margin-top: .65rem; padding: .75rem; font: 1rem/1.4 monospace; }
+.review-id { overflow-wrap: anywhere; }
 body { margin: 0; }
 .masthead { background: var(--ink); color: #faf5eb; }
 .masthead div, main { max-width: 1600px; margin: auto; padding-inline: clamp(1rem, 2.7vw, 3rem); }
