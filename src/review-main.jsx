@@ -6,7 +6,7 @@ import './review.css';
 
 const sampleSnapshot = readSnapshot(sample);
 const money = new Intl.NumberFormat('en', { style: 'currency', currency: 'NOK', currencyDisplay: 'code' });
-const reviewer = 'https://github.com/SimplyHarbans/SpringSecurity-/tree/review/timbre-booking-change#review-a-timbre-booking';
+const reviewer = 'https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking';
 const resultText = {
   approved: ['Approved for planning', 'The reviewer accepted this proposal for planning. The recorded reservation is unchanged.'],
   declined: ['Proposal declined', 'The reviewer declined this change. Keep the recorded reservation.'],
