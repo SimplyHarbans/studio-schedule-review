@@ -1,0 +1,58 @@
+:root {
+  color: #101931;
+  background: #faf5eb;
+  font: 100%/1.45 system-ui, sans-serif;
+  --ink: #101931;
+  --lime: #defa81;
+  --amber: #ffda8a;
+  --serif: Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.masthead { background: var(--ink); color: #faf5eb; }
+.masthead div, main { max-width: 1600px; margin: auto; padding-inline: clamp(1rem, 2.7vw, 3rem); }
+.masthead div { padding-block: .7rem; font: bold clamp(1.45rem, 3vw, 2.6rem)/1.2 var(--serif); }
+main { padding-bottom: 2rem; }
+h1, h2, h3, legend { font-family: var(--serif); line-height: 1.08; }
+h1 { margin: 1.15rem 0 1.65rem; font-size: clamp(2.5rem, 6.4vw, 6.2rem); letter-spacing: -.052em; }
+h1::after { content: ''; display: block; width: min(41%, 37rem); height: .13em; background: #d2f55e; margin-top: .13em; }
+h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.2rem); letter-spacing: -.04em; }
+h3, legend { font-size: clamp(1.3rem, 2.25vw, 2.15rem); font-weight: bold; }
+p { margin: .35rem 0 .95rem; }
+.brief { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; margin: 0 0 2rem; font: bold clamp(1rem, 2.5vw, 2rem)/1.2 var(--serif); }
+.brief strong, .tag { background: var(--lime); border-radius: .4rem; padding: .25em .55em; }
+.brief span + span { border-inline-start: 1px solid var(--ink); padding-inline-start: 1.25rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: 1.35rem; }
+.panel { border: 2px solid var(--ink); border-radius: .9rem; padding: clamp(1rem, 1.65vw, 1.7rem); }
+fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.room-options, .decision-options { display: grid; gap: .65rem; }
+.room-options { gap: 1.25rem; margin-top: 1.75rem; }
+legend { margin-bottom: .65rem; padding: 0; }
+.choice { display: flex; gap: .85rem; align-items: flex-start; padding: .6rem .85rem; border: 1px solid var(--ink); border-radius: .7rem; cursor: pointer; }
+.choice:has(:checked) { background: var(--lime); }
+.choice:has(:disabled) { cursor: default; }
+.room-options .choice { padding: 1rem; }
+.choice input { margin: .23rem 0 0; width: 1.3rem; height: 1.3rem; accent-color: var(--ink); flex: none; }
+.choice-copy { border-inline-start: 1px solid var(--ink); padding-inline-start: .85rem; display: block; }
+.choice-copy > strong { display: block; font: bold clamp(1.2rem, 1.95vw, 1.8rem)/1.12 var(--serif); margin-bottom: .15rem; }
+.room-options .choice-copy > strong { font-size: clamp(1.55rem, 2.85vw, 2.55rem); }
+.choice-copy span { display: block; }
+.tag { display: inline-block; margin-top: .55rem; font-size: .86rem; }
+.amber, .reservation { background: var(--amber); }
+.reservation { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; border-radius: .65rem; padding: .8rem 1rem; margin-bottom: 1rem; }
+.reservation > strong { font: bold clamp(1.1rem, 1.65vw, 1.55rem)/1.15 var(--serif); }
+.reservation span { border-inline-start: 1px solid var(--ink); padding-inline-start: .85rem; }
+.later { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; font-weight: 650; }
+select, button { font: inherit; color: inherit; }
+select { padding: .4rem; background: #fffaf0; border: 1px solid; border-radius: .35rem; }
+button { display: block; margin: 1.25rem 0 0 auto; padding: .65rem 1.35rem; min-height: 44px; border: 1px solid var(--ink); border-radius: .65rem; background: var(--lime); font: bold 1.3rem/1.25 var(--serif); cursor: pointer; }
+button:disabled { background: #ece7db; color: #52576a; border-color: #747889; cursor: default; }
+:focus-visible { outline: 3px solid #285eaa; outline-offset: 3px; }
+.bookings { list-style: none; padding: 0; }
+.bookings li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; border-top: 1px solid #777a85; padding: .65rem 0; }
+@media (max-width: 740px) {
+  .workspace { grid-template-columns: 1fr; }
+  .brief { column-gap: .65rem; margin-bottom: 1.35rem; }
+  .brief span + span { padding-inline-start: .65rem; }
+  .room-options { margin-top: 1rem; }
+}
