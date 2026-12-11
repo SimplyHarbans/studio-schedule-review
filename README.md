@@ -1,6 +1,6 @@
 # Copperline Studio · Room scheduling
 
-[Companion Spring example](https://github.com/SimplyHarbans/SpringSecurity-) · [More studio projects](https://harbans-grewal.jocundkoi8192.chatgpt.site/#timbre)
+[Companion Spring example](https://github.com/SimplyHarbans/SpringSecurity-) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
 Glass Echo needs two hours for four performers. The Live Room has more space, but Ridge Meridian already reserved it. The Isolation Room fits the group and is available. This interactive demo lets a coordinator see those trade-offs and decide exactly what to do with the existing reservation.
 
