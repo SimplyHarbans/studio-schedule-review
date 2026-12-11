@@ -1,4 +1,21 @@
-# Copperline Studio · Room scheduling
+# Studio Schedule Review
+
+Use the booking review at the Vite home page to draft a room or start-time change from a local Timbre report. Open **Copperline demonstration** for the original room conflict exercise.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+Choose **Use recorded Timbre report** or open a local `timbre.pilot.v1` report. The recorded fixture is a byte-for-byte copy of the [published Timbre pilot report at website revision `690564d8`](https://raw.githubusercontent.com/SimplyHarbans/simplyharbans.github.io/690564d8c3c82b23eca8557630a74d8cf46f8f71/pilot-report.json), SHA-256 `2bf2c3960b1471b2938cf5b93fb07c2f3273767e8ce58fc602c46cd1438e1353`. For this fixture, choose Cedar at 13:00. The original Cedar booking is at 10:00 and cost NOK 540.00. Birch at 10:00 is occupied in the report.
+
+Prepare and download `timbre-proposal.tsv`. Pass it and a separately selected current report to [Studio Schedule Approvals](https://github.com/SimplyHarbans/SpringSecurity-/tree/review/timbre-booking-change#review-a-timbre-booking). For a first run, give the reviewer `src/fixtures/timbre-pilot-report.json` as the current report. Open the reviewer’s `timbre-decision.tsv` in the browser. Approval is for planning only, and all review outcomes leave the original booking visible. The independent project documents decline, replay, and changed-snapshot checks.
+
+The reviewer matches the recorded booking ID, request, room, start and price against the selected snapshot. The local files are editable and unsigned. The report supplies no complete calendar, end time, transferable consent or proposed price. Room choices cover the two step-free rooms in the Timbre fixture. Confirm suitability and current availability separately. Files stay local.
+
+## Copperline demonstration
 
 [Companion Spring example](https://github.com/SimplyHarbans/SpringSecurity-) · [More studio projects](https://simplyharbans.github.io/#timbre)
 
