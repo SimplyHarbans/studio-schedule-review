@@ -1,20 +1,18 @@
-# Studio Schedule Review
+# Studio schedule review · React
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+<a id="separate-a-proposed-move-from-an-accepted-change"></a>
 
-**Proposal review · React**
+## Who agreed to move the rehearsal?
 
-I keep a proposed room change separate from the musician’s agreement. The React interface exports the proposal for independent review against the current schedule.
+A musician accepted Cedar at 10:00. Moving that booking to 13:00 keeps the room and the price intact, but changes the agreement. I built the review UI to make that distinction explicit.
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+[Build and test scripts](package.json) · [Java approval service](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking) · [Compare the read-only views](https://simplyharbans.github.io/studio-workspace/)
 
-## Separate a proposed move from an accepted change
+The browser prepares a proposal. The service checks it against an independently selected report. A returned decision must refer to the proposal under review.
 
-Load the recorded pilot, select Cedar at 13:00 and export the proposal. Keeping the price fixed still changes the agreement. Run `npm test` and `npm run build` after `npm ci`.
+[Try an approval change](https://simplyharbans.github.io/workspace/#/demo) · [Inspect human approval in a release](https://simplyharbans.github.io/ai-engineering/?logic=version&release=approval#walkthrough)
 
-Send the TSV and an independently selected current report to [Java approval](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking). Return the decision to this UI and check its binding to the proposal.
-
----
+## Run the proposal exchange
 
 Use the booking review at the Vite home page to draft a room or start-time change from a local Timbre report. Open **Copperline demonstration** for the original room conflict exercise.
 
@@ -65,3 +63,7 @@ Each outcome displays the resulting schedule. **Start over** restores the origin
 ## Scope
 
 The demo covers one fictional studio day and one incoming request. Changes live in React state and disappear on reload. The exchange format is an editable test fixture. It proves that the two programs agree on a proposed change. Real operations require an authenticated service with durable storage and server-side approval. Run `npm test` without installing React to exercise the scheduling rules and file contract.
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
