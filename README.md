@@ -1,5 +1,17 @@
 # Studio Schedule Review
 
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Proposal review · React**
+
+## Separate a proposed move from an accepted change
+
+Load the recorded pilot, select Cedar at 13:00 and export the proposal. Keeping the price fixed still changes the agreement. Run `npm test` and `npm run build` after `npm ci`.
+
+Send the TSV and an independently selected current report to [Java approval](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking). Return the decision to this UI and check its binding to the proposal.
+
+---
+
 Use the booking review at the Vite home page to draft a room or start-time change from a local Timbre report. Open **Copperline demonstration** for the original room conflict exercise.
 
 ```sh
