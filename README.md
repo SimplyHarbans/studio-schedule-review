@@ -1,8 +1,12 @@
 # Studio Schedule Review
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
 
 **Proposal review · React**
+
+I keep a proposed room change separate from the musician’s agreement. The React interface exports the proposal for independent review against the current schedule.
+
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
 
 ## Separate a proposed move from an accepted change
 
