@@ -1,5 +1,7 @@
 # Studio schedule review · React
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Measure what happens to the reviewer’s queue](https://simplyharbans.github.io/blog/review-time/)
+
 <a id="separate-a-proposed-move-from-an-accepted-change"></a>
 
 ## Who agreed to move the rehearsal?
