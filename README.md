@@ -1,71 +1,60 @@
 # Studio schedule review · React
 
-[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Measure what happens to the reviewer’s queue](https://simplyharbans.github.io/blog/review-time/)
-
 <a id="separate-a-proposed-move-from-an-accepted-change"></a>
 
 ## Who agreed to move the rehearsal?
 
-A musician accepted Cedar at 10:00. Moving that booking to 13:00 keeps the room and the price intact, but changes the agreement. I built the review UI to make that distinction explicit.
+A musician accepted Cedar at 10:00 for NOK 540. A coordinator proposes 13:00 in the same room. The React review keeps the original booking visible and checks that the returned decision matches that exact proposal. The new price and the musician’s consent still need confirmation.
 
-[Build and test scripts](package.json) · [Java approval service](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking) · [Compare the read-only views](https://simplyharbans.github.io/studio-workspace/)
+[Inspect the review rules](src/timbre-review.js) · [Read the proposal tests](src/timbre-review.test.js) · [Open the Java reviewer](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking)
 
-The browser prepares a proposal. The service checks it against an independently selected report. A returned decision must refer to the proposal under review.
-
-[Try an approval change](https://simplyharbans.github.io/workspace/#/demo) · [Inspect human approval in a release](https://simplyharbans.github.io/ai-engineering/?logic=version&release=approval#walkthrough)
-
-## Run the proposal exchange
-
-Use the booking review at the Vite home page to draft a room or start-time change from a local Timbre report. Open **Copperline demonstration** for the original room conflict exercise.
-
-```sh
-npm ci
-npm run dev
-npm test
-npm run build
-```
-
-Choose **Use recorded Timbre report** or open a local `timbre.pilot.v1` report. The recorded fixture is a byte-for-byte copy of the [published Timbre pilot report at website revision `690564d8`](https://raw.githubusercontent.com/SimplyHarbans/simplyharbans.github.io/690564d8c3c82b23eca8557630a74d8cf46f8f71/pilot-report.json), SHA-256 `2bf2c3960b1471b2938cf5b93fb07c2f3273767e8ce58fc602c46cd1438e1353`. For this fixture, choose Cedar at 13:00. The original Cedar booking is at 10:00 and cost NOK 540.00. Birch at 10:00 is occupied in the report.
-
-Prepare and download `timbre-proposal.tsv`. Pass it and a separately selected current report to [Studio Schedule Approvals](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking). For a first run, give the reviewer `src/fixtures/timbre-pilot-report.json` as the current report. Open the reviewer’s `timbre-decision.tsv` in the browser. Approval is for planning only, and all review outcomes leave the original booking visible. The independent project documents decline, replay, and changed-snapshot checks.
-
-The reviewer matches the recorded booking ID, request, room, start and price against the selected snapshot. The local files are editable and unsigned. The report supplies no complete calendar, end time, transferable consent or proposed price. Room choices cover the two step-free rooms in the Timbre fixture. Confirm suitability and current availability separately. Files stay local.
-
-## Copperline demonstration
-
-[Companion Spring example](https://github.com/SimplyHarbans/studio-schedule-approvals) · [More studio projects](https://simplyharbans.github.io/#timbre)
-
-Glass Echo needs two hours for four performers. The Live Room has more space, but Ridge Meridian already reserved it. The Isolation Room fits the group and is available. This interactive demo lets a coordinator see those trade-offs and decide exactly what to do with the existing reservation.
+This local exercise reads `timbre.pilot.v1` reports. Use the [included pilot](src/fixtures/timbre-pilot-report.json) here. The [current Studio demo](https://simplyharbans.github.io/workspace/#/demo) has a separate export format and its own [Python checker](https://github.com/SimplyHarbans/timbre-acceptance/tree/master/workspace-review). [Explore all demos](https://simplyharbans.github.io/#demos).
 
 ## Run locally
 
-Use Node.js 22.12 or newer and npm. From this repository root:
+With Node.js 22.12 or newer and npm, run the scheduling and file-contract tests from the repository root. They need no React installation.
+
+```sh
+npm test
+```
+
+To build both views and try them locally, install the locked dependencies and start Vite. Open the URL it prints.
 
 ```sh
 npm ci
+npm run build
 npm run dev
 ```
 
-Open the local URL printed by Vite. The dependency install may contact the npm registry. The running demo uses local, fictional data and makes no service calls.
+## Run the proposal exchange
 
-```sh
-npm test       # Scheduling rules using Node's built-in runner
-npm run build  # Production bundle written to dist/
-```
+1. Choose **Use recorded Timbre report**. Try Birch at 10:00. A competing booking blocks it. Cedar at 10:00 is already the current booking.
+2. Choose Cedar at 13:00, then **Prepare proposal** and **Download proposal**. The file includes the original price in øre and the proposed room and time.
+3. Give `timbre-proposal.tsv` and a separately selected report to [Studio Schedule Approvals](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-timbre-booking). Use `src/fixtures/timbre-pilot-report.json` for the first review. Open the returned `timbre-decision.tsv` in the browser.
+4. Change the proposed start to 16:00, prepare a fresh proposal and try the previous decision file. The [review screen](src/review-main.jsx) rejects it. Even a new proposal for the same time has a different ID.
+
+The reviewer can approve a plan, decline it or mark it outdated. All three outcomes preserve the original booking. The unsigned files demonstrate agreement on a proposal. They provide no authenticated identity, complete calendar or proof of customer consent.
+
+The [published fixture](https://raw.githubusercontent.com/SimplyHarbans/simplyharbans.github.io/690564d8c3c82b23eca8557630a74d8cf46f8f71/pilot-report.json) has SHA-256 `2bf2c3960b1471b2938cf5b93fb07c2f3273767e8ce58fc602c46cd1438e1353`.
+
+## Copperline demonstration
+
+Open **Copperline demonstration** for a separate one-day [scheduling exercise](src/schedule.js). Glass Echo needs a room for four from 14:00 to 16:00. Ridge Meridian already holds the Live Room. The Isolation Room fits four and is available.
 
 ## Try the decision
 
-- **Keep the reservation** leaves Glass Echo unbooked and protects Ridge Meridian's slot.
-- **Use another room** places Glass Echo in the Isolation Room at the requested time.
-- **Move the reservation** prepares a paired change. Download the proposal and use the [Java fixture reviewer](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-pair). Paste the returned tab-separated line to display the approved schedule. Try changing the time before importing a result. An old revision, wrong time or malformed line leaves the schedule untouched.
-- Selecting the available Isolation Room directly lets you book it without a conflict decision.
-
-Each outcome displays the resulting schedule. **Start over** restores the original fixture. Use Tab to move between controls, arrow keys to change a radio selection, and Enter or Space to activate a focused button. Conflict and availability appear in text as well as color.
+- **Keep the reservation** protects Ridge Meridian’s slot and leaves Glass Echo unbooked.
+- **Use another room** books Glass Echo in the Isolation Room.
+- **Move the reservation** prepares a paired change. Send the proposal to the [Java fixture reviewer](https://github.com/SimplyHarbans/studio-schedule-approvals#review-a-pair) and paste the returned line to display both changes. A stale revision or a different start time fails the [pair check](src/pair.js).
 
 ## Scope
 
-The demo covers one fictional studio day and one incoming request. Changes live in React state and disappear on reload. The exchange format is an editable test fixture. It proves that the two programs agree on a proposed change. Real operations require an authenticated service with durable storage and server-side approval. Run `npm test` without installing React to exercise the scheduling rules and file contract.
+Copperline updates a fictional schedule in React state. **Start over** or reloading the page restores the original schedule. Neither exercise updates a live calendar.
 
 ---
+
+[Local scripts](package.json) · [Compare React and Angular](https://simplyharbans.github.io/studio-workspace/) · [Studio components](https://simplyharbans.github.io/#timbre) · [Test missing approval](https://simplyharbans.github.io/ai-engineering/?logic=version&release=approval#walkthrough)
+
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Measure what happens to the reviewer’s queue](https://simplyharbans.github.io/blog/review-time/)
 
 [Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
